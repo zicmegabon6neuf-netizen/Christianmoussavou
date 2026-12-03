@@ -1,16 +1,10 @@
 SITE CHRISTIAN MOUSSAVOU
-========================
 
-Contenu :
-- index.html : site vitrine responsive en français
-- assets/christian-moussavou-noir-blanc.jpg : portrait noir et blanc
+Site vitrine responsive de présentation, avec portrait, profil, mission, approche et section de liens externes.
 
-Pour prévisualiser :
-1. Décompressez le dossier.
-2. Ouvrez index.html dans un navigateur.
+Pour utiliser : décompresser le ZIP et ouvrir index.html.
+Pour publier : envoyer index.html et le dossier assets sur Render Static Site, GitHub Pages ou Netlify.
 
-Pour publier :
-- Déposez le dossier sur un hébergeur de site statique (par exemple GitHub Pages, Netlify ou Render Static Site).
-- Conservez le dossier assets à côté de index.html.
+Personnalisation des liens : dans index.html, rechercher la section id="liens" et remplacer les URL d'exemple par tes vrais liens (Facebook, YouTube, TikTok, e-mail, etc.).
 
-Note : Christian Moussavou est présenté comme un personnage pédagogique fictif. Les informations biographiques ne représentent pas une personne réelle ni des qualifications professionnelles vérifiées.
+Les informations biographiques ou qualifications professionnelles doivent être vérifiées avant toute publication. Le site ne prétend pas à une inscription à un ordre professionnel ni à un diplôme qui n'aurait pas été confirmé.
