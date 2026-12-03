@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez Christian Moussavou, personnage pédagogique fictif qui présente des exercices et corrigés de comptabilité pour les étudiants.">
+  <meta name="theme-color" content="#101827">
+  <title>Christian Moussavou — Comptabilité & Réussite</title>
+  <style>
+    :root {
+      --navy:#101827; --navy2:#17243a; --gold:#c9a45c; --cream:#f6f4ef;
+      --ink:#202938; --muted:#697386; --white:#fff; --line:#e7e5df;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    header { position:sticky; top:0; z-index:10; background:rgba(16,24,39,.96); color:#fff; backdrop-filter:blur(10px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight:800; letter-spacing:.02em; font-size:17px; }
+    .brand span { color:var(--gold); }
+    nav { display:flex; gap:24px; align-items:center; font-size:14px; color:#e7eaf0; }
+    nav a:hover { color:var(--gold); }
+    .menu { display:none; border:1px solid #465064; color:#fff; background:transparent; border-radius:9px; padding:8px 12px; }
+    .hero { background:linear-gradient(120deg, var(--navy) 0%, var(--navy2) 65%, #26354c 100%); color:#fff; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:54px; padding:76px 0 82px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.18em; font-size:11px; font-weight:800; }
+    h1 { font-size:clamp(38px,5.5vw,66px); line-height:1.04; letter-spacing:-.045em; margin:17px 0; }
+    h1 span { color:var(--gold); }
+    .lead { color:#d5dbe5; font-size:18px; max-width:600px; }
+    .actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 19px; border-radius:8px; font-weight:750; font-size:14px; }
+    .btn-gold { background:var(--gold); color:#151b26; }
+    .btn-outline { border:1px solid #687386; color:#fff; }
+    .portrait { position:relative; max-width:430px; justify-self:end; }
+    .portrait:before { content:""; position:absolute; inset:22px -18px -18px 22px; border:1px solid rgba(201,164,92,.7); border-radius:16px; }
+    .portrait img { position:relative; display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 25%; border-radius:14px; filter:grayscale(1); box-shadow:0 25px 60px #0006; }
+    .notice { background:#fff8e9; border-bottom:1px solid #f0dfb8; color:#684f20; font-size:13px; padding:11px 20px; text-align:center; }
+    section { padding:76px 0; }
+    .section-kicker { color:#9b783b; text-transform:uppercase; font-size:11px; letter-spacing:.17em; font-weight:850; }
+    h2 { color:var(--navy); font-size:clamp(28px,3.5vw,40px); line-height:1.15; margin:10px 0 16px; letter-spacing:-.03em; }
+    .intro { color:var(--muted); max-width:720px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fact { background:var(--cream); border:1px solid var(--line); padding:17px; border-radius:12px; }
+    .fact small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:750; }
+    .fact strong { display:block; margin-top:5px; color:var(--navy); font-size:15px; }
+    .mission { background:var(--cream); }
+    .mission-box { background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px; margin-top:28px; }
+    .mission-box p { color:#4d5869; margin:0; font-size:17px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px; }
+    .card { border:1px solid var(--line); border-radius:14px; padding:23px; background:#fff; }
+    .num { width:38px; height:38px; display:grid; place-items:center; border-radius:10px; background:#f3ead8; color:#8a682d; font-weight:900; }
+    .card h3 { color:var(--navy); margin:15px 0 7px; font-size:18px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .resource { background:var(--navy); color:#fff; }
+    .resource h2 { color:#fff; }
+    .resource .intro { color:#c9d0dc; }
+    .resource-list { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:28px; }
+    .resource-item { padding:18px; border:1px solid #3c485d; border-radius:12px; background:#ffffff08; }
+    .resource-item b { display:block; margin-bottom:4px; }
+    .resource-item span { color:#c9d0dc; font-size:13px; }
+    .coming { display:inline-block; margin-top:18px; color:var(--gold); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .quote { border-left:3px solid var(--gold); padding:5px 0 5px 22px; color:#465164; font-size:19px; max-width:800px; }
+    footer { background:#0b1220; color:#aeb7c5; padding:28px 0; font-size:12px; }
+    footer .foot { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .menu { display:block; }
+      nav { display:none; position:absolute; top:72px; left:0; right:0; padding:18px 22px; background:var(--navy); flex-direction:column; align-items:flex-start; }
+      nav.open { display:flex; }
+      .hero-grid,.about-grid { grid-template-columns:1fr; gap:34px; }
+      .hero-grid { padding:54px 0 62px; }
+      .portrait { justify-self:center; width:min(88%,390px); }
+      section { padding:58px 0; }
+      .cards { grid-template-columns:1fr; }
+      .resource-list { grid-template-columns:1fr; }
+    }
+    @media (max-width:420px) { .facts { grid-template-columns:1fr 1fr; gap:8px; } .fact { padding:13px; } .fact strong { font-size:13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil">CHRISTIAN <span>MOUSSAVOU</span></a>
+      <button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">Menu ☰</button>
+      <nav id="navLinks">
+        <a href="#profil">Profil</a>
+        <a href="#mission">Ma mission</a>
+        <a href="#methode">Méthode</a>
+        <a href="#ressources">Exercices</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="notice">Personnage pédagogique fictif — ce site présente un projet éducatif et ne représente pas un cabinet d'expertise comptable.</div>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Comptabilité · Gestion · Apprentissage</div>
+          <h1>Comprendre ses erreurs.<br><span>Progresser durablement.</span></h1>
+          <p class="lead">Une initiative pédagogique pour aider les étudiants à mieux comprendre la comptabilité grâce à des exercices pratiques, des corrigés détaillés et une méthode de travail structurée.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#ressources">Découvrir les ressources</a>
+            <a class="btn btn-outline" href="#profil">Découvrir le profil</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/christian-moussavou-noir-blanc.jpg" alt="Portrait illustratif en noir et blanc de Christian Moussavou, personnage pédagogique fictif">
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="wrap about-grid">
+        <div>
+          <div class="section-kicker">Qui suis-je ?</div>
+          <h2>Christian Moussavou</h2>
+          <p class="intro">Christian Moussavou est un personnage pédagogique fictif imaginé pour porter un projet de soutien à l'apprentissage de la comptabilité. Son profil sert de repère éditorial aux contenus et aux exercices proposés sur ce site.</p>
+          <p class="intro">Le personnage est présenté comme un spécialiste de la pédagogie comptable, de l'analyse financière et de la gestion. Les éléments biographiques ci-contre sont fictifs et ne constituent pas des diplômes ou une expérience professionnelle réelle.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><small>Nom</small><strong>Christian Moussavou</strong></div>
+          <div class="fact"><small>Âge fictif</small><strong>32 ans</strong></div>
+          <div class="fact"><small>Origine du personnage</small><strong>Libreville, Gabon</strong></div>
+          <div class="fact"><small>Langues</small><strong>Français · Anglais</strong></div>
+          <div class="fact"><small>Univers</small><strong>Comptabilité & gestion</strong></div>
+          <div class="fact"><small>Rôle</small><strong>Personnage pédagogique</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <div class="wrap">
+        <div class="section-kicker">La mission</div>
+        <h2>Faire progresser chaque étudiant</h2>
+        <p class="intro">Le projet consiste à créer une série d'exercices pratiques accompagnés de corrigés, pour les étudiants qui rencontrent des difficultés comme pour ceux qui souhaitent renforcer leur niveau.</p>
+        <div class="mission-box">
+          <p>L'objectif est d'aider chaque étudiant à repérer et comprendre ses propres erreurs, à développer des réflexes comptables solides et à adopter une méthode de raisonnement plus efficace. L'apprentissage doit devenir plus accessible, plus concret et plus attractif, afin d'aborder les examens avec davantage de confiance, de rapidité et de méthode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="methode">
+      <div class="wrap">
+        <div class="section-kicker">Une méthode active</div>
+        <h2>Apprendre en comprenant ses erreurs</h2>
+        <p class="intro">Les ressources sont pensées pour encourager l'autonomie : l'étudiant essaie, compare, identifie ce qui n'a pas fonctionné et recommence avec une meilleure méthode.</p>
+        <div class="cards">
+          <article class="card"><div class="num">01</div><h3>S'entraîner</h3><p>Des exercices progressifs pour appliquer les notions et prendre confiance dans la pratique.</p></article>
+          <article class="card"><div class="num">02</div><h3>Se corriger</h3><p>Des corrigés expliqués étape par étape pour comprendre l'origine de chaque erreur.</p></article>
+          <article class="card"><div class="num">03</div><h3>Créer des réflexes</h3><p>Des répétitions ciblées pour gagner en méthode, en précision et en efficacité le jour de l'examen.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="resource" id="ressources">
+      <div class="wrap">
+        <div class="section-kicker">Espace étudiant</div>
+        <h2>Exercices & corrigés</h2>
+        <p class="intro">Un espace destiné à accueillir progressivement les séries d'exercices et leurs corrections détaillées.</p>
+        <div class="resource-list">
+          <div class="resource-item"><b>Comptabilité générale</b><span>Écritures comptables, journaux et opérations courantes.</span></div>
+          <div class="resource-item"><b>Bilan et compte de résultat</b><span>Lire, construire et interpréter les documents comptables.</span></div>
+          <div class="resource-item"><b>Analyse et gestion</b><span>Comprendre les indicateurs et raisonner sur des cas pratiques.</span></div>
+          <div class="resource-item"><b>Préparation aux examens</b><span>Entraînements progressifs et méthodes pour mieux gérer le temps.</span></div>
+        </div>
+        <span class="coming">Séries en cours de préparation</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-kicker">La conviction du projet</div>
+        <p class="quote">« Une erreur comprise devient une leçon. Une méthode répétée devient un réflexe. »</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> — Projet pédagogique Christian Moussavou</span>
+      <span>Personnage fictif · Contenus éducatifs en préparation</span>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
